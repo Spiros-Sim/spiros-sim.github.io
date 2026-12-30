@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiros Simotas | Physics and Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Spiros Simotas: physics, electronics, embedded systems, 3D printing, and research projects.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='4' fill='%2338d9f5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   3. CSS STYLES
+   Colors live in :root. Change them here to restyle the site.
+   ============================================================ */
+:root {
+  --bg: #0b0f17;
+  --panel: #121a26;
+  --line: #23324a;
+  --text: #e6edf5;
+  --muted: #93a1b5;
+  --accent: #38d9f5;
+  --radius: 6px;
+  --max: 1080px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "IBM Plex Sans", system-ui, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+img { max-width: 100%; display: block; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 10px; top: 10px; background: var(--accent); color: var(--bg); padding: 6px 10px; z-index: 200; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 600; letter-spacing: -0.02em; margin: 0 0 14px; }
+h2 { font-size: 1.7rem; font-weight: 600; margin: 0 0 22px; }
+.ptitle { font-size: 2.2rem; margin: 0 0 12px; }
+
+/* Header and navigation */
+header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { color: var(--text); font-weight: 600; }
+.brand span { color: var(--accent); }
+#navList { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; align-items: center; }
+#navList > li { position: relative; display: flex; align-items: center; }
+#navList > li > a, .dd-toggle { color: var(--muted); padding: 8px 12px; border-radius: var(--radius); }
+#navList > li > a:hover, .dd-toggle:hover { color: var(--text); }
+#navList > li > a.active { color: var(--accent); background: rgba(56, 217, 245, 0.08); }
+.dd-toggle { background: none; border: 0; font: inherit; cursor: pointer; padding: 8px 6px; margin-left: -8px; }
+.menu { display: none; position: absolute; top: 100%; left: 0; min-width: 260px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; list-style: none; margin: 4px 0 0; }
+.dropdown:hover .menu, .dropdown:focus-within .menu, .dropdown.open .menu { display: block; }
+.menu a { display: block; color: var(--text); padding: 9px 12px; border-radius: 4px; }
+.menu a:hover { background: #1a2638; }
+.menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--text); padding: 6px 12px; border-radius: var(--radius); cursor: pointer; font: inherit; }
+
+/* Mobile navigation: click to open, dropdown expands inline */
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  #navList { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--panel); padding: 10px 20px 16px; border-bottom: 1px solid var(--line); }
+  #navList.open { display: flex; }
+  #navList > li { flex-wrap: wrap; }
+  #navList > li > a { flex: 1; }
+  .dd-toggle { margin-left: 0; }
+  .menu { position: static; border: 0; background: none; padding: 0 0 0 14px; min-width: 0; width: 100%; }
+  .dropdown:hover .menu { display: none; }
+  .dropdown.open .menu { display: block; }
+}
+
+/* Hero: blueprint grid, the one memorable element */
+.hero { padding: 88px 0 72px; border-bottom: 1px solid var(--line);
+  background-image: linear-gradient(rgba(56, 217, 245, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 217, 245, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px; }
+.hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+.sub { color: var(--accent); font-size: 1.05rem; margin: 0 0 22px; }
+.lead { color: var(--muted); max-width: 60ch; }
+.portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-block; padding: 11px 18px; border: 1px solid var(--accent); border-radius: var(--radius); color: var(--accent); transition: background 0.2s, color 0.2s; font-size: 0.95rem; }
+.btn:hover { background: var(--accent); color: var(--bg); }
+.btn.solid { background: var(--accent); color: var(--bg); }
+.btn.solid:hover { background: #7ce8fa; }
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero .portrait { order: -1; max-width: 260px; }
+}
+
+/* Sections and cards */
+.block { padding: 64px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { display: block; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; transition: border-color 0.2s, transform 0.2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.tag { font-size: 0.8rem; border: 1px solid var(--line); color: var(--muted); padding: 2px 9px; border-radius: 999px; }
+.project-card { display: flex; flex-direction: column; }
+.project-card .btn { margin-top: auto; align-self: flex-start; }
+.project-card .tags { margin-bottom: 16px; }
+.thumb-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 14px; background: #0e1520; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filters button { background: none; border: 1px solid var(--line); color: var(--muted); padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem; }
+.filters button:hover { color: var(--text); }
+.filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* Individual project pages and resume */
+.proj-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 24px 0; }
+.article { max-width: 76ch; }
+.article h3 { margin: 34px 0 8px; font-size: 1.2rem; }
+.article p { color: #c3cedc; margin: 0 0 12px; }
+.ph { border: 1px dashed #3a4d6b; background: rgba(56, 217, 245, 0.04); color: var(--muted); padding: 14px; border-radius: 4px; font-size: 0.92rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); cursor: zoom-in; transition: border-color 0.2s; }
+.gallery img:hover { border-color: var(--accent); }
+.back { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; padding: 0; margin-bottom: 20px; }
+.back:hover { color: var(--accent); }
+.link-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 0; }
+.sub-h { font-size: 1.15rem; margin: 36px 0 14px; color: var(--muted); font-weight: 500; }
+
+/* Back-to-top, lightbox, footer */
+#topBtn { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg); color: var(--accent); font-size: 1.2rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+#topBtn.show { opacity: 1; pointer-events: auto; }
+#lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+#lightbox.open { display: flex; }
+#lightbox img { max-height: 90vh; max-width: 100%; border-radius: 4px; }
+#lbClose { position: absolute; top: 16px; right: 20px; background: none; border: 0; color: var(--text); font-size: 2rem; cursor: pointer; }
+footer.foot { padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+
+/* Resume PDF preview */
+.resume-preview { width: 100%; height: 80vh; min-height: 500px; margin-top: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+@media (max-width: 760px) {
+  .resume-preview { height: 60vh; min-height: 360px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<a href="#app" class="skip">Skip to content</a>
+
+<!-- ============================================================
+     1. NAVIGATION (structure only; the Projects list is built from
+     siteContent.projects in the JavaScript below)
+     ============================================================ -->
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#home">Spiros <span>Simotas</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navList">Menu</button>
+    <nav aria-label="Main navigation">
+      <ul id="navList">
+        <li><a href="#home" data-nav="home">Home</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+        <li class="dropdown" id="ddProjects">
+          <a href="#projects" data-nav="projects">Projects</a>
+          <button class="dd-toggle" id="ddToggle" aria-expanded="false" aria-controls="projectMenu" aria-label="Show project list">&#9662;</button>
+          <ul class="menu" id="projectMenu"></ul>
+        </li>
+        <li><a href="#resume" data-nav="resume">Resume</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Page content is rendered here by the router -->
+<main id="app"></main>
+
+<footer class="foot">
+  <div class="wrap">&copy; <span id="year"></span> Spiros Simotas</div>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">&#8593;</button>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button id="lbClose" aria-label="Close image">&times;</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+/* ============================================================
+   2. EDITABLE WEBSITE CONTENT
+   Change wording, links, and images here. Everything else on the
+   site is generated from this object.
+   - Image paths are relative to index.html (e.g. "images/profile.jpg").
+   - Missing images automatically show a placeholder graphic.
+   - Text wrapped in square brackets is a placeholder for you to replace.
+   ============================================================ */
+const siteContent = {
+  name: "Spiros Simotas",
+  tagline: "Physics | Engineering | Electronics | 3D Printing",
+  intro: "I enjoy combining physics, engineering, programming, and hands-on fabrication to design and build practical technical projects. My work spans optical research, embedded systems, mechanical design, electronics, and 3D printing.",
+  profileImage: "images/headshot.jpg",
+
+  // ---- External links (replace YOUR_USERNAME with your real handles) ----
+  githubURL: "https://github.com/YOUR_USERNAME",
+  thingiverseURL: "https://www.thingiverse.com/YOUR_USERNAME",
+  thesisURL: "files/masters-thesis.pdf",   // Or an external link, e.g. "https://..."
+  resumeURL: "files/resume.pdf",
+  email: "your.email@example.com",          // Replace with your address
+  linkedinURL: "https://www.linkedin.com/in/YOUR_PROFILE",
+
+  // ---- About Me: each array item is one paragraph ----
+  aboutMe: [
+    "I am a physics graduate from DePaul University with a Master of Science in Physics. My background combines experimental research, electronics, programming, mechanical design, and technical problem-solving.",
+    "Through academic research and personal projects, I have developed an interest in designing and building systems that integrate hardware and software. I enjoy taking an idea from concept to prototype, whether that involves optical experiments, embedded systems, CAD modeling, or 3D printing.",
+    "I am interested in engineering, research and development, product development, and hands-on technical work."
+  ],
+
+  // ---- Skill categories shown on the homepage and resume ----
+  skills: [
+    { category: "Programming", items: ["Python", "MATLAB", "C/C++", "Java", "MicroPython"] },
+    { category: "Hardware", items: ["Raspberry Pi", "Raspberry Pi Pico", "Sensors", "Stepper motors", "Electronics"] },
+    { category: "Mechanical Design", items: ["CAD", "Fusion 360", "OpenSCAD", "3D printing", "Prototyping"] },
+    { category: "Experimental Research", items: ["Optics", "Dynamic Light Scattering", "Data analysis", "Instrumentation"] },
+    { category: "Development", items: ["GitHub", "Embedded systems", "Hardware-software integration"] }
+  ],
+
+  // ---- Resume content. Replace bracketed items; do not add anything untrue. ----
+  resume: {
+    summary: "Physics graduate with a Master of Science in Physics from DePaul University. Experienced in experimental research, embedded systems, mechanical design, and 3D printing.",
+    education: [
+      { title: "M.S. in Physics, DePaul University", detail: "[Add thesis title and year]" },
+      { title: "[Add undergraduate degree and institution]", detail: "[Add year]" }
+    ],
+    research: [
+      { title: "[Add research position or lab]", detail: "[Add dates, advisor, and a short summary of Dynamic Light Scattering work]" }
+    ],
+    work: [
+      { title: "[Add role, employer, and dates]", detail: "[Add key responsibilities]" }
+    ]
+  },
+
+  // ---- Projects. To add one, copy a block, give it a unique id, and add it to this array. ----
+  projects: [
+    {
+      id: "diffractometer",
+      title: "Automated Diffractometer Turntable",
+      category: "Research",
+      image: "images/diffractometer.jpg",
+      summary: "A stepper-driven turntable that positions an optical detector at multiple scattering angles.",
+      overview: "An automated rotating platform developed for a multi-angle Dynamic Light Scattering experimental setup. The system uses a stepper motor, motor driver, Raspberry Pi Pico, and custom 3D-printed mechanical components to position an optical detector at different scattering angles.",
+      tech: ["Raspberry Pi Pico", "MicroPython", "Stepper motor", "3D printing", "Dynamic Light Scattering"],
+      github: "https://github.com/YOUR_USERNAME/diffractometer-turntable",
+      gallery: ["images/diffgear.jpg", "images/diffcuv01.jpg", "images/diffswitch.jpg", "images/diffscreen01.jpg", "images/diffscreen02.jpg", "images/diffscreen03.jpg", "images/diffpin01.jpg", "images/diffpin02.jpg"],
+      sections: ["Experimental setup", "Motorized rotation system", "Mechanical design", "Raspberry Pi Pico control software", "Calibration", "Optical measurements", "Research applications"]
+    },
+    {
+      id: "weather-balloon",
+      title: "Weather Balloon Camera Case",
+      category: "Mechanical",
+      image: "images/weather-balloon.jpg",
+      summary: "A custom 3D-printed enclosure for a camera on a high-altitude imaging flight.",
+      overview: "A custom 3D-printed camera enclosure designed for a weather balloon or high-altitude imaging project.",
+      tech: ["CAD", "3D printing", "Camera integration", "Electronics"],
+      github: "",   // Leave empty to hide the GitHub button
+      gallery: ["images/balloonbox03.jpg"],
+      sections: ["Project objectives", "Enclosure design", "CAD modeling", "Camera integration", "Electronics", "Environmental considerations", "Fabrication and testing"]
+    },
+    {
+      id: "gps-compass",
+      title: "GPS Compass and Speedometer",
+      category: "Electronics",
+      image: "images/gps-compass.jpg",
+      summary: "An embedded navigation device that shows speed and heading on a small display.",
+      overview: "An embedded navigation device built using a Raspberry Pi Pico, GPS module, display, and orientation sensors. The system displays speed and directional information.",
+      tech: ["Raspberry Pi Pico", "GPS module", "Orientation sensor", "Display", "MicroPython"],
+      github: "",
+      gallery: ["images/gps02.jpg", "images/gps03.jpg"],
+      sections: ["GPS integration", "Compass functionality", "Sensor integration", "Display interface", "Microcontroller programming", "Device enclosure"]
+    },
+    {
+      id: "pico-gaming",
+      title: "Raspberry Pi Pico Gaming Device",
+      category: "Electronics",
+      image: "images/pico-gaming.jpg",
+      summary: "A compact handheld game console built around a Pico, a display, and a custom board.",
+      overview: "A custom handheld or compact gaming device built around a Raspberry Pi Pico, display, buttons, and a custom PCB or breakout board.",
+      tech: ["Raspberry Pi Pico", "PCB design", "Display", "Buttons", "3D printing"],
+      github: "",
+      gallery: ["images/PICO02.jpg"],
+      sections: ["Hardware design", "PCB development", "Display integration", "Button controls", "Game development", "Enclosure design", "3D printing"]
+    },
+    {
+      id: "cta-transit",
+      title: "CTA Transit Display",
+      category: "Software",
+      image: "images/cta-transit.jpg",
+      summary: "A touchscreen kiosk that shows live public transit arrivals on a Raspberry Pi.",
+      overview: "A Raspberry Pi-based real-time transit information display that combines a touchscreen interface with live public transportation data and a custom enclosure.",
+      tech: ["Raspberry Pi", "Touchscreen", "Real-time transit data", "Kiosk mode", "Python"],
+      github: "https://github.com/YOUR_USERNAME/cta-transit-display",
+      gallery: ["images/CTA01.jpg", "images/CTA02.jpg"],
+      sections: ["Raspberry Pi integration", "Real-time transit data", "Display interface", "Software development", "Kiosk functionality", "Enclosure design", "User interface"]
+    }
+  ]
+};
+
+/* ============================================================
+   10. JAVASCRIPT ROUTING AND RENDERING
+   ============================================================ */
+
+// Fallback shown when an image file is missing.
+const PLACEHOLDER_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23121a26'/><path d='M0 0L800 500M800 0L0 500' stroke='%2323324a'/><text x='50%' y='50%' fill='%2393a1b5' font-family='sans-serif' font-size='24' text-anchor='middle'>Image coming soon</text></svg>";
+
+const state = { filter: "All" };
+const app = document.getElementById("app");
+const navList = document.getElementById("navList");
+const ddProjects = document.getElementById("ddProjects");
+const projectMenu = document.getElementById("projectMenu");
+const menuBtn = document.getElementById("menuBtn");
+const ddToggle = document.getElementById("ddToggle");
+
+function projectById(id) {
+  return siteContent.projects.find(p => p.id === id);
+}
+
+function tagsHTML(list) {
+  return `<div class="tags">${list.map(t => `<span class="tag">${t}</span>`).join("")}</div>`;
+}
+
+/* ---- Views ---- */
+
+function homeView() {
+  const c = siteContent;
+  const skillCards = c.skills.map(s => `
+    <div class="card"><h3>${s.category}</h3>${tagsHTML(s.items)}</div>`).join("");
+  return `
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>${c.name}</h1>
+        <p class="sub">${c.tagline}</p>
+        <p class="lead">${c.intro}</p>
+        <div class="btns">
+          <a class="btn solid" href="#projects">Explore My Projects</a>
+          <a class="btn" href="${c.thesisURL}" target="_blank" rel="noopener">View My Thesis</a>
+          <a class="btn" href="${c.githubURL}" target="_blank" rel="noopener">Visit My GitHub</a>
+        </div>
+      </div>
+      <img class="portrait" src="${c.profileImage}" alt="Portrait of ${c.name}">
+    </div>
+  </section>
+
+  <!-- About Me: edit text in siteContent.aboutMe -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <h2>About Me</h2>
+      <div class="article">${c.aboutMe.map(p => `<p>${p}</p>`).join("")}</div>
+    </div>
+  </section>
+
+  <!-- Skills: edit in siteContent.skills -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2>Technical Skills</h2>
+      <div class="cols">${skillCards}</div>
+    </div>
+  </section>
+
+  <!-- External links: URLs come from siteContent -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Find My Work Online</h2>
+      <div class="cols">
+        <a class="card" href="${c.githubURL}" target="_blank" rel="noopener"><h3>GitHub</h3><p>Source code and repositories for my projects.</p></a>
+        <a class="card" href="${c.thingiverseURL}" target="_blank" rel="noopener"><h3>Thingiverse</h3><p>3D-printable designs and enclosures.</p></a>
+        <a class="card" href="${c.thesisURL}" target="_blank" rel="noopener"><h3>Master's Thesis</h3><p>Read the full thesis (PDF).</p></a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function filterHTML() {
+  const cats = ["All", ...new Set(siteContent.projects.map(p => p.category))];
+  return cats.map(c =>
+    `<button type="button" data-filter="${c}" aria-pressed="${state.filter === c}">${c}</button>`
+  ).join("");
+}
+
+function gridHTML() {
+  return siteContent.projects
+    .filter(p => state.filter === "All" || p.category === state.filter)
+    .map(p => `
+      <article class="card project-card">
+        <img class="thumb-img" src="${p.image}" alt="${p.title}" loading="lazy">
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+        ${tagsHTML(p.tech)}
+        <a class="btn" href="#project-${p.id}">View Project</a>
+      </article>`).join("");
+}
+
+function projectsView() {
+  return `
+  <section class="block">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects by category">${filterHTML()}</div>
+      <div class="cols" id="grid">${gridHTML()}</div>
+    </div>
+  </section>`;
+}
+
+function projectView(p) {
+  // Standard sections for every project, plus the ones listed in the project's config.
+  const headings = ["Motivation", ...p.sections, "Hardware and software used", "Challenges and solutions", "Results"];
+  return `
+  <section class="block">
+    <div class="wrap">
+      <button class="back" data-back type="button">&larr; Back to projects</button>
+      <h1 class="ptitle">${p.title}</h1>
+      <p class="lead">${p.summary}</p>
+      <img class="proj-img" src="${p.image}" alt="${p.title}">
+      ${tagsHTML(p.tech)}
+      <div class="link-row">
+        ${p.github ? `<a class="btn solid" href="${p.github}" target="_blank" rel="noopener">View GitHub Repository</a>` : ""}
+      </div>
+      <div class="article">
+        <h3>Project overview</h3>
+        <p>${p.overview}</p>
+        ${headings.map(h => `
+          <h3>${h}</h3>
+          <div class="ph">Add details about ${h.toLowerCase()}. Include photos, CAD renders, wiring diagrams, or data where helpful.</div>`).join("")}
+        <h3>Image gallery</h3>
+        <div class="gallery">
+          ${p.gallery.map((g, i) => `<img src="${g}" alt="${p.title}, photo ${i + 1}" loading="lazy">`).join("")}
+        </div>
+      </div>
+      <button class="back" data-back type="button" style="margin-top:36px">&larr; Back to projects</button>
+    </div>
+  </section>`;
+}
+
+function resumeEntries(list) {
+  return list.map(e => `<div class="card"><h3>${e.title}</h3><p>${e.detail}</p></div>`).join("");
+}
+
+function resumeView() {
+  const r = siteContent.resume;
+  const allSkills = siteContent.skills.flatMap(s => s.items);
+  const projectCards = siteContent.projects.map(p => `
+    <a class="card" href="#project-${p.id}"><h3>${p.title}</h3><p>${p.summary}</p></a>`).join("");
+  return `
+  <section class="block">
+    <div class="wrap">
+      <h1 class="ptitle">Resume</h1>
+      <p class="lead">${r.summary}</p>
+      <div class="btns">
+        <a class="btn solid" href="${siteContent.resumeURL}" download>Download Resume</a>
+        <a class="btn" href="${siteContent.resumeURL}" target="_blank" rel="noopener">Open in New Tab</a>
+      </div>
+      <!-- Inline preview of the resume PDF. Change the file in siteContent.resumeURL. -->
+      <iframe class="resume-preview" src="${siteContent.resumeURL}#view=FitH" title="Resume preview"></iframe>
+
+      <h2 style="margin-top:48px">Education</h2>
+      <div class="cols">${resumeEntries(r.education)}</div>
+
+      <h2 style="margin-top:48px">Technical Skills</h2>
+      ${tagsHTML(allSkills)}
+
+      <h2 style="margin-top:48px">Research Experience</h2>
+      <div class="cols">${resumeEntries(r.research)}</div>
+
+      <h2 style="margin-top:48px">Engineering Projects</h2>
+      <div class="cols">${projectCards}</div>
+
+      <h2 style="margin-top:48px">Work Experience</h2>
+      <div class="cols">${resumeEntries(r.work)}</div>
+    </div>
+  </section>`;
+}
+
+// The contact form is intentionally omitted: a working form needs a third-party
+// service (such as Formspree). Email, GitHub, and LinkedIn links work without one.
+function contactView() {
+  const c = siteContent;
+  return `
+  <section class="block">
+    <div class="wrap">
+      <h1 class="ptitle">Contact</h1>
+      <p class="lead">For research collaboration, engineering roles, or questions about my projects, reach out by email or on the platforms below.</p>
+      <div class="cols" style="margin-top:28px">
+        <a class="card" href="mailto:${c.email}"><h3>Email</h3><p>${c.email}</p></a>
+        <a class="card" href="${c.githubURL}" target="_blank" rel="noopener"><h3>GitHub</h3><p>Code and hardware projects.</p></a>
+        <a class="card" href="${c.linkedinURL}" target="_blank" rel="noopener"><h3>LinkedIn</h3><p>Professional profile.</p></a>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---- Router ----
+   Reads location.hash (for example #projects or #project-weather-balloon)
+   and renders the matching view. Browser back/forward works automatically
+   because each hash change fires the hashchange event. */
+function setActiveNav(page) {
+  document.querySelectorAll("[data-nav]").forEach(a => {
+    a.classList.toggle("active", a.dataset.nav === page);
+  });
+}
+
+function closeMenus() {
+  navList.classList.remove("open");
+  ddProjects.classList.remove("open");
+  ddToggle.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-expanded", "false");
+}
+
+function renderRoute() {
+  const key = decodeURIComponent(location.hash.replace("#", "")) || "home";
+  let html, page = "home", title = siteContent.name;
+
+  if (key === "home" || key === "about") {
+    html = homeView();
+    page = key === "about" ? "about" : "home";
+  } else if (key === "projects") {
+    html = projectsView();
+    page = "projects";
+    title = "Projects";
+  } else if (key.startsWith("project-")) {
+    const p = projectById(key.slice("project-".length));
+    if (p) {
+      html = projectView(p);
+      page = "projects";
+      title = p.title;
+    } else {
+      html = projectsView();   // Unknown project id: fall back to the overview
+      page = "projects";
+      title = "Projects";
+    }
+  } else if (key === "resume") {
+    html = resumeView();
+    page = "resume";
+    title = "Resume";
+  } else if (key === "contact") {
+    html = contactView();
+    page = "contact";
+    title = "Contact";
+  } else {
+    html = homeView();       // Unknown hash: show the homepage
+  }
+
+  app.innerHTML = html;
+  setActiveNav(page);
+  document.title = title === siteContent.name
+    ? `${siteContent.name} | Physics and Engineering Portfolio`
+    : `${title} | ${siteContent.name}`;
+  closeMenus();
+
+  // Scroll to top on page change; #about scrolls to its section instead.
+  if (key === "about") {
+    document.getElementById("about").scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+/* ---- Dropdown menu: built from siteContent.projects ---- */
+function buildProjectMenu() {
+  projectMenu.innerHTML = siteContent.projects
+    .map(p => `<li><a href="#project-${p.id}">${p.title}</a></li>`).join("");
+}
+
+/* ---- Event handling ---- */
+document.addEventListener("click", e => {
+  // Filter buttons update the grid without a full re-render.
+  const f = e.target.closest("[data-filter]");
+  if (f) {
+    state.filter = f.dataset.filter;
+    document.getElementById("grid").innerHTML = gridHTML();
+    document.querySelectorAll("[data-filter]").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.filter === state.filter)));
+    return;
+  }
+  // Back-to-projects buttons.
+  if (e.target.closest("[data-back]")) {
+    location.hash = "#projects";
+    return;
+  }
+  // Gallery images open in the lightbox.
+  const g = e.target.closest(".gallery img");
+  if (g) {
+    document.getElementById("lbImg").src = g.src;
+    document.getElementById("lbImg").alt = g.alt;
+    document.getElementById("lightbox").classList.add("open");
+    return;
+  }
+  // Close the lightbox by clicking the backdrop or the close button.
+  if (e.target.id === "lightbox" || e.target.id === "lbClose") {
+    document.getElementById("lightbox").classList.remove("open");
+    return;
+  }
+  // Close the mobile menu after picking a link.
+  if (e.target.closest("#navList a")) {
+    closeMenus();
+  }
+});
+
+// Mobile: the Projects dropdown expands on tap.
+ddToggle.addEventListener("click", () => {
+  const open = ddProjects.classList.toggle("open");
+  ddToggle.setAttribute("aria-expanded", String(open));
+});
+
+// Mobile hamburger menu.
+menuBtn.addEventListener("click", () => {
+  const open = navList.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+
+// Escape closes the lightbox, dropdown, and mobile menu.
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.getElementById("lightbox").classList.remove("open");
+    closeMenus();
+    ddProjects.classList.remove("open");
+  }
+});
+
+// Show a placeholder when an image file is missing.
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (img.tagName === "IMG" && img.src !== PLACEHOLDER_IMG) {
+    img.src = PLACEHOLDER_IMG;
+    img.alt = img.alt || "Image coming soon";
+  }
+}, true);
+
+// Back-to-top button.
+const topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll", () => {
+  topBtn.classList.toggle("show", window.scrollY > 400);
+}, { passive: true });
+topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+/* ---- Startup ---- */
+document.getElementById("year").textContent = new Date().getFullYear();
+buildProjectMenu();
+window.addEventListener("hashchange", renderRoute);
+renderRoute();
+</script>
+</body>
+</html>
