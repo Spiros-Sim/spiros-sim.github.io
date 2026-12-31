@@ -100,6 +100,10 @@ header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23
 .project-card .btn { margin-top: auto; align-self: flex-start; }
 .project-card .tags { margin-bottom: 16px; }
 .thumb-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 14px; background: #0e1520; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filters button { background: none; border: 1px solid var(--line); color: var(--muted); padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem; }
+.filters button:hover { color: var(--text); }
+.filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 
 /* Individual project pages and resume */
 .proj-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 24px 0; }
@@ -113,6 +117,7 @@ header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23
 .back { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; padding: 0; margin-bottom: 20px; }
 .back:hover { color: var(--accent); }
 .link-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 0; }
+.sub-h { font-size: 1.15rem; margin: 36px 0 14px; color: var(--muted); font-weight: 500; }
 
 /* Back-to-top, lightbox, footer */
 #topBtn { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg); color: var(--accent); font-size: 1.2rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
@@ -191,7 +196,7 @@ const siteContent = {
   intro: "I enjoy combining physics, engineering, programming, and hands-on fabrication to design and build practical technical projects. My work spans optical research, embedded systems, mechanical design, electronics, and 3D printing.",
   profileImage: "images/headshot.jpg",
 
-  // ---- External links ----
+  // ---- External links (replace YOUR_USERNAME with your real handles) ----
   githubURL: "https://github.com/Spiros-Sim",
   thingiverseURL: "https://www.thingiverse.com/SpirosSim/designs",
   thesisURL: "Spiros_Simotas_Thesis.pdf",   // Or an external link, e.g. "https://..."
@@ -249,6 +254,7 @@ const siteContent = {
       title: "Weather Balloon Camera Case",
       category: "Mechanical",
       image: "images/balloonbox02.jpg",
+      imageFit: "contain",   // Shows the whole photo centered; use "cover" to fill the frame
       summary: "A custom 3D-printed enclosure for a camera on a high-altitude imaging flight.",
       overview: "A custom 3D-printed camera enclosure designed for a weather balloon or high-altitude imaging project.",
       tech: ["CAD", "3D printing", "Camera integration", "Electronics"],
@@ -373,7 +379,7 @@ function gridHTML() {
   return siteContent.projects
     .map(p => `
       <article class="card project-card">
-        <img class="thumb-img" src="${p.image}" alt="${p.title}" loading="lazy">
+        <img class="thumb-img" src="${p.image}" alt="${p.title}" loading="lazy" style="object-fit:${p.imageFit || 'cover'}">
         <h3>${p.title}</h3>
         <p>${p.summary}</p>
         ${tagsHTML(p.tech)}
@@ -400,7 +406,7 @@ function projectView(p) {
       <button class="back" data-back type="button">&larr; Back to projects</button>
       <h1 class="ptitle">${p.title}</h1>
       <p class="lead">${p.summary}</p>
-      <img class="proj-img" src="${p.image}" alt="${p.title}">
+      <img class="proj-img" src="${p.image}" alt="${p.title}" style="object-fit:${p.imageFit || 'cover'}">
       ${tagsHTML(p.tech)}
       <div class="link-row">
         ${p.github ? `<a class="btn solid" href="${p.github}" target="_blank" rel="noopener">View GitHub Repository</a>` : ""}
