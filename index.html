@@ -43,7 +43,7 @@ h2 { font-size: 1.7rem; font-weight: 600; margin: 0 0 22px; }
 header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand { color: var(--text); font-weight: 600; }
-.brand span { color: var(--accent); }
+.brand span { color: var(--text); }
 #navList { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; align-items: center; }
 #navList > li { position: relative; display: flex; align-items: center; }
 #navList > li > a, .dd-toggle { color: var(--muted); padding: 8px 12px; border-radius: var(--radius); }
@@ -100,10 +100,6 @@ header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23
 .project-card .btn { margin-top: auto; align-self: flex-start; }
 .project-card .tags { margin-bottom: 16px; }
 .thumb-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 14px; background: #0e1520; }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.filters button { background: none; border: 1px solid var(--line); color: var(--muted); padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem; }
-.filters button:hover { color: var(--text); }
-.filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 
 /* Individual project pages and resume */
 .proj-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 24px 0; }
@@ -117,7 +113,6 @@ header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23
 .back { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; padding: 0; margin-bottom: 20px; }
 .back:hover { color: var(--accent); }
 .link-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 0; }
-.sub-h { font-size: 1.15rem; margin: 36px 0 14px; color: var(--muted); font-weight: 500; }
 
 /* Back-to-top, lightbox, footer */
 #topBtn { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg); color: var(--accent); font-size: 1.2rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
@@ -196,13 +191,13 @@ const siteContent = {
   intro: "I enjoy combining physics, engineering, programming, and hands-on fabrication to design and build practical technical projects. My work spans optical research, embedded systems, mechanical design, electronics, and 3D printing.",
   profileImage: "images/headshot.jpg",
 
-  // ---- External links (replace YOUR_USERNAME with your real handles) ----
-  githubURL: "https://github.com/YOUR_USERNAME",
-  thingiverseURL: "https://www.thingiverse.com/YOUR_USERNAME",
-  thesisURL: "files/masters-thesis.pdf",   // Or an external link, e.g. "https://..."
-  resumeURL: "files/resume.pdf",
-  email: "your.email@example.com",          // Replace with your address
-  linkedinURL: "https://www.linkedin.com/in/YOUR_PROFILE",
+  // ---- External links ----
+  githubURL: "https://github.com/Spiros-Sim",
+  thingiverseURL: "https://www.thingiverse.com/SpirosSim/designs",
+  thesisURL: "Spiros_Simotas_Thesis.pdf",   // Or an external link, e.g. "https://..."
+  resumeURL: "Resume_Spiros_Simotas.pdf",
+  email: "spiros.simotas47@gmail.com",
+  linkedinURL: "https://www.linkedin.com/in/spiros-simotas-504456310",
 
   // ---- About Me: each array item is one paragraph ----
   aboutMe: [
@@ -241,11 +236,11 @@ const siteContent = {
       id: "diffractometer",
       title: "Automated Diffractometer Turntable",
       category: "Research",
-      image: "images/diffractometer.jpg",
+      image: "images/diffcenter.jpg",
       summary: "A stepper-driven turntable that positions an optical detector at multiple scattering angles.",
       overview: "An automated rotating platform developed for a multi-angle Dynamic Light Scattering experimental setup. The system uses a stepper motor, motor driver, Raspberry Pi Pico, and custom 3D-printed mechanical components to position an optical detector at different scattering angles.",
       tech: ["Raspberry Pi Pico", "MicroPython", "Stepper motor", "3D printing", "Dynamic Light Scattering"],
-      github: "https://github.com/YOUR_USERNAME/diffractometer-turntable",
+      github: "https://github.com/Spiros-Sim/Automated-Optical-Diffractometer-",
       gallery: ["images/diffgear.jpg", "images/diffcuv01.jpg", "images/diffswitch.jpg", "images/diffscreen01.jpg", "images/diffscreen02.jpg", "images/diffscreen03.jpg", "images/diffpin01.jpg", "images/diffpin02.jpg"],
       sections: ["Experimental setup", "Motorized rotation system", "Mechanical design", "Raspberry Pi Pico control software", "Calibration", "Optical measurements", "Research applications"]
     },
@@ -253,7 +248,7 @@ const siteContent = {
       id: "weather-balloon",
       title: "Weather Balloon Camera Case",
       category: "Mechanical",
-      image: "images/weather-balloon.jpg",
+      image: "images/balloonbox02.jpg",
       summary: "A custom 3D-printed enclosure for a camera on a high-altitude imaging flight.",
       overview: "A custom 3D-printed camera enclosure designed for a weather balloon or high-altitude imaging project.",
       tech: ["CAD", "3D printing", "Camera integration", "Electronics"],
@@ -265,7 +260,7 @@ const siteContent = {
       id: "gps-compass",
       title: "GPS Compass and Speedometer",
       category: "Electronics",
-      image: "images/gps-compass.jpg",
+      image: "images/gps04.jpg",
       summary: "An embedded navigation device that shows speed and heading on a small display.",
       overview: "An embedded navigation device built using a Raspberry Pi Pico, GPS module, display, and orientation sensors. The system displays speed and directional information.",
       tech: ["Raspberry Pi Pico", "GPS module", "Orientation sensor", "Display", "MicroPython"],
@@ -277,11 +272,11 @@ const siteContent = {
       id: "pico-gaming",
       title: "Raspberry Pi Pico Gaming Device",
       category: "Electronics",
-      image: "images/pico-gaming.jpg",
+      image: "images/PICO01.jpg",
       summary: "A compact handheld game console built around a Pico, a display, and a custom board.",
       overview: "A custom handheld or compact gaming device built around a Raspberry Pi Pico, display, buttons, and a custom PCB or breakout board.",
       tech: ["Raspberry Pi Pico", "PCB design", "Display", "Buttons", "3D printing"],
-      github: "",
+      github: "https://github.com/Spiros-Sim/Handheld-Pico-Gaming",
       gallery: ["images/PICO02.jpg"],
       sections: ["Hardware design", "PCB development", "Display integration", "Button controls", "Game development", "Enclosure design", "3D printing"]
     },
@@ -289,11 +284,11 @@ const siteContent = {
       id: "cta-transit",
       title: "CTA Transit Display",
       category: "Software",
-      image: "images/cta-transit.jpg",
+      image: "images/CTA01.jpg",
       summary: "A touchscreen kiosk that shows live public transit arrivals on a Raspberry Pi.",
       overview: "A Raspberry Pi-based real-time transit information display that combines a touchscreen interface with live public transportation data and a custom enclosure.",
       tech: ["Raspberry Pi", "Touchscreen", "Real-time transit data", "Kiosk mode", "Python"],
-      github: "https://github.com/YOUR_USERNAME/cta-transit-display",
+      github: "https://github.com/Spiros-Sim/Raspberry-Pi-Real-Time-Transit-Display",
       gallery: ["images/CTA01.jpg", "images/CTA02.jpg"],
       sections: ["Raspberry Pi integration", "Real-time transit data", "Display interface", "Software development", "Kiosk functionality", "Enclosure design", "User interface"]
     }
@@ -307,7 +302,6 @@ const siteContent = {
 // Fallback shown when an image file is missing.
 const PLACEHOLDER_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23121a26'/><path d='M0 0L800 500M800 0L0 500' stroke='%2323324a'/><text x='50%' y='50%' fill='%2393a1b5' font-family='sans-serif' font-size='24' text-anchor='middle'>Image coming soon</text></svg>";
 
-const state = { filter: "All" };
 const app = document.getElementById("app");
 const navList = document.getElementById("navList");
 const ddProjects = document.getElementById("ddProjects");
@@ -375,16 +369,8 @@ function homeView() {
   </section>`;
 }
 
-function filterHTML() {
-  const cats = ["All", ...new Set(siteContent.projects.map(p => p.category))];
-  return cats.map(c =>
-    `<button type="button" data-filter="${c}" aria-pressed="${state.filter === c}">${c}</button>`
-  ).join("");
-}
-
 function gridHTML() {
   return siteContent.projects
-    .filter(p => state.filter === "All" || p.category === state.filter)
     .map(p => `
       <article class="card project-card">
         <img class="thumb-img" src="${p.image}" alt="${p.title}" loading="lazy">
@@ -400,7 +386,6 @@ function projectsView() {
   <section class="block">
     <div class="wrap">
       <h2>Projects</h2>
-      <div class="filters" role="group" aria-label="Filter projects by category">${filterHTML()}</div>
       <div class="cols" id="grid">${gridHTML()}</div>
     </div>
   </section>`;
@@ -567,15 +552,6 @@ function buildProjectMenu() {
 
 /* ---- Event handling ---- */
 document.addEventListener("click", e => {
-  // Filter buttons update the grid without a full re-render.
-  const f = e.target.closest("[data-filter]");
-  if (f) {
-    state.filter = f.dataset.filter;
-    document.getElementById("grid").innerHTML = gridHTML();
-    document.querySelectorAll("[data-filter]").forEach(b =>
-      b.setAttribute("aria-pressed", String(b.dataset.filter === state.filter)));
-    return;
-  }
   // Back-to-projects buttons.
   if (e.target.closest("[data-back]")) {
     location.hash = "#projects";
