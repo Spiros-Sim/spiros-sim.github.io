@@ -76,7 +76,7 @@ header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23
 .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
 .sub { color: var(--accent); font-size: 1.05rem; margin: 0 0 22px; }
 .lead { color: var(--muted); max-width: 60ch; }
-.portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.portrait { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .btn { display: inline-block; padding: 11px 18px; border: 1px solid var(--accent); border-radius: var(--radius); color: var(--accent); transition: background 0.2s, color 0.2s; font-size: 0.95rem; }
 .btn:hover { background: var(--accent); color: var(--bg); }
@@ -99,20 +99,21 @@ header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23
 .project-card { display: flex; flex-direction: column; }
 .project-card .btn { margin-top: auto; align-self: flex-start; }
 .project-card .tags { margin-bottom: 16px; }
-.thumb-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 14px; background: #0e1520; }
+.thumb-img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 14px; background: #0e1520; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .filters button { background: none; border: 1px solid var(--line); color: var(--muted); padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem; }
 .filters button:hover { color: var(--text); }
 .filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 
 /* Individual project pages and resume */
-.proj-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 24px 0; }
+.proj-img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 24px 0; }
+.proj-video { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 0 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #000; }
 .article { max-width: 76ch; }
 .article h3 { margin: 34px 0 8px; font-size: 1.2rem; }
 .article p { color: #c3cedc; margin: 0 0 12px; }
 .ph { border: 1px dashed #3a4d6b; background: rgba(56, 217, 245, 0.04); color: var(--muted); padding: 14px; border-radius: 4px; font-size: 0.92rem; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
-.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); cursor: zoom-in; transition: border-color 0.2s; }
+.gallery img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); cursor: zoom-in; transition: border-color 0.2s; }
 .gallery img:hover { border-color: var(--accent); }
 .back { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; padding: 0; margin-bottom: 20px; }
 .back:hover { color: var(--accent); }
@@ -241,7 +242,8 @@ const siteContent = {
       id: "diffractometer",
       title: "Automated Diffractometer Turntable",
       category: "Research",
-      image: "images/diffcenter.jpg",
+      image: "images/diffmainpic.jpg",
+      video: "images/diffmainpic.mp4",   // Optional: leave "" to hide the video
       summary: "A stepper-driven turntable that positions an optical detector at multiple scattering angles.",
       overview: "An automated rotating platform developed for a multi-angle Dynamic Light Scattering experimental setup. The system uses a stepper motor, motor driver, Raspberry Pi Pico, and custom 3D-printed mechanical components to position an optical detector at different scattering angles.",
       tech: ["Raspberry Pi Pico", "MicroPython", "Stepper motor", "3D printing", "Dynamic Light Scattering"],
@@ -407,6 +409,7 @@ function projectView(p) {
       <h1 class="ptitle">${p.title}</h1>
       <p class="lead">${p.summary}</p>
       <img class="proj-img" src="${p.image}" alt="${p.title}" style="object-fit:${p.imageFit || 'cover'}">
+      ${p.video ? `<video class="proj-video" src="${p.video}" controls playsinline preload="metadata" aria-label="${p.title} demonstration video"></video>` : ""}
       ${tagsHTML(p.tech)}
       <div class="link-row">
         ${p.github ? `<a class="btn solid" href="${p.github}" target="_blank" rel="noopener">View GitHub Repository</a>` : ""}
