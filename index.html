@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiros Simotas | Physics and Engineering Portfolio</title>
-<meta name="description" content="Portfolio of Spiros Simotas: physics, electronics, embedded systems, 3D printing, and research projects.">
+<meta name="description" content="Portfolio of Spiros Simotas, a physics graduate with an M.S. in Physics, covering experimental research, embedded systems, mechanical design, and 3D printing.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4' fill='%2338d9f5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +54,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,15,23,.94);backdrop-f
   .dropdown.open .menu{display:block}
 }
 
-/* Homepage */
+/* Home page */
 .hero{padding:88px 0 72px;border-bottom:1px solid var(--line);background-image:linear-gradient(rgba(56,217,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,217,245,.05) 1px,transparent 1px);background-size:44px 44px}
 .hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
 .sub{color:var(--accent);font-size:1.05rem;margin:0 0 22px}
@@ -150,12 +150,14 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
    EDITABLE CONTENT
    Image paths are relative to index.html, e.g. "images/profile.jpg".
    Project "sections" support: title, paragraphs, bullets, images.
+   Tense convention: present tense for biography and current status;
+   past tense for completed design, build, and research work.
    ============================================================ */
 
 const siteContent = {
   name: "Spiros Simotas",
   tagline: "Physics | Engineering | Electronics | 3D Printing",
-  intro: "I enjoy combining physics, engineering, programming, and hands-on fabrication to design and build practical technical projects. My work spans optical research, embedded systems, mechanical design, electronics, and 3D printing.",
+  intro: "I combine physics, engineering, programming, and hands-on fabrication to design and build practical technical systems. My work spans optical research, embedded systems, mechanical design, electronics, and 3D printing.",
   profileImage: "images/headshot.jpg",
 
   githubURL: "https://github.com/Spiros-Sim",
@@ -167,7 +169,7 @@ const siteContent = {
 
   aboutMe: [
     "I am a physics graduate from DePaul University with a Master of Science in Physics. My background combines experimental research, electronics, programming, mechanical design, and technical problem-solving.",
-    "Through academic research and personal projects, I have developed an interest in designing and building systems that integrate hardware and software. I enjoy taking an idea from concept to prototype, whether that involves optical experiments, embedded systems, CAD modeling, or 3D printing.",
+    "I design systems that integrate hardware and software. My process moves from requirements to CAD model, prototype, test, and revision. I work on optical experiments, embedded systems, and 3D-printed hardware, and I enjoy taking an idea all the way to a working prototype.",
     "I am interested in engineering, research and development, product development, and hands-on technical work."
   ],
 
@@ -183,10 +185,10 @@ const siteContent = {
     summary: "Physics graduate with a Master of Science in Physics from DePaul University. Experienced in experimental research, embedded systems, mechanical design, and 3D printing.",
     education: [
       { title: "M.S. in Physics, DePaul University", detail: "Thesis: Multi-Angle Dynamic Light Scattering Experiments With Real-Time Autocorrelation Using Field-Programmable Gate Arrays (2026)." },
-      { title: "B.S in Physics, Minor in Computer Science, DePaul University", detail: "2024" }
+      { title: "B.S. in Physics, Minor in Computer Science, DePaul University", detail: "2024" }
     ],
     research: [
-      { title: "Rising STEM Scholars Program", detail: "With a Raspberry Pi and an inertial measurement unit, we analyzed the effects of parachute deployment on the payload of a 24-inch rocket." }
+      { title: "Rising STEM Scholars Program", detail: "Analyzed the effects of parachute deployment on the payload of a 24-inch rocket, using a Raspberry Pi and an inertial measurement unit." }
     ],
     work: []
   },
@@ -200,23 +202,27 @@ const siteContent = {
       category: "Research",
       image: "images/diffcuv01.jpg",
       video: "",
-      summary: "A stepper-driven turntable that positions an optical detector at multiple scattering angles and runs standalone on a touchscreen.",
-      overview: "An automated rotating platform developed for a multi-angle Dynamic Light Scattering experimental setup. The system uses a stepper motor, motor driver, Raspberry Pi Pico, and custom 3D-printed mechanical components to position an optical detector at different scattering angles. It was updated to run standalone on a touchscreen.",
+      summary: "I built a stepper-driven turntable that positioned an optical detector at multiple scattering angles, later converted to run standalone on a touchscreen.",
+      overview: "I built an automated rotating platform for a multi-angle Dynamic Light Scattering setup. A stepper motor, motor driver, Raspberry Pi Pico, and custom 3D-printed components positioned an optical detector at each scattering angle. I later updated the system to run standalone on a touchscreen.",
       tech: ["Raspberry Pi Pico", "MicroPython", "Stepper motor", "3D printing", "Touchscreen", "Dynamic Light Scattering"],
       github: "https://github.com/Spiros-Sim/Automated-Optical-Diffractometer-",
       gallery: ["images/diffgear.jpg", "images/diffcuv01.jpg", "images/diffswitch.jpg", "images/diffscreen01.jpg", "images/diffscreen02.jpg", "images/diffscreen03.jpg", "images/diffpin01.jpg", "images/diffpin02.jpg"],
       sections: [
         {
+          title: "Problem and requirements",
+          paragraphs: ["Multi-angle Dynamic Light Scattering requires the detector to reach each scattering angle reliably. I set out to automate that positioning so measurements could be repeated under the same conditions."]
+        },
+        {
           title: "System design",
-          paragraphs: ["A stepper motor is controlled by a Raspberry Pi to position an optical detector at different scattering angles. As the stepper motor rotates it spins a GT2 gear mounted directly to a large area roating optical breadboard. Once the detector is fixed to the optical breadboard, the raspberry pi dictates the detectors location."]
+          paragraphs: ["A stepper motor drove a GT2 gear mounted directly to a large-area rotating optical breadboard. The detector was fixed to the breadboard, so the Raspberry Pi controlled its position through the motor."]
         },
         {
           title: "Motion control and touchscreen operation",
-          paragraphs: ["The first iteration had a Raspberry Pi Pico controler running software in MicroPython to drive the stepper motor. The system was later updated to run standalone with a pi on a touchscreen."]
+          paragraphs: ["The first iteration used a Raspberry Pi Pico running MicroPython to drive the stepper motor. I later moved the controller to a Raspberry Pi with a touchscreen, which made the system standalone."]
         },
         {
-          title: "Mechanical design and research use",
-          paragraphs: ["Designed custom 3D-printed components to mount and rotate the detector, then applied the system to multi-angle optical measurements. A procedure was created for alightment of the sample, the optical breadboard, and the laser source."]
+          title: "Mechanical design and validation",
+          paragraphs: ["I designed and 3D-printed the components that mount and rotate the detector, then used the system for multi-angle optical measurements. I also wrote an alignment procedure for the sample, the optical breadboard, and the laser source."]
         }
       ]
     },
@@ -226,22 +232,23 @@ const siteContent = {
       category: "Mechanical",
       image: "images/balloonbox02.jpg",
       imageFit: "contain",
-      summary: "A custom 3D-printed enclosure for a camera flown on a high-altitude weather balloon that reached 90,000 feet.",
-      overview: "A custom 3D-printed camera enclosure designed for a high-altitude weather balloon that reached 90,000 feet.",
+      summary: "I designed a custom 3D-printed enclosure for a camera that flew on a high-altitude weather balloon reaching 90,000 feet.",
+      overview: "I modeled the camera enclosure in CAD and 3D printed it for a balloon flight that reached 90,000 feet.",
       tech: ["CAD", "3D printing", "Camera integration", "Electronics"],
       github: "",
       gallery: ["images/balloonbox03.jpg"],
       sections: [
         {
-          title: "Enclosure design and CAD",
-          paragraphs: ["Designed a custom 3D-printed enclosure for a camera, modeled in CAD for a high-altitude weather balloon flight that reached 90,000 feet."]
+          title: "Enclosure design",
+          paragraphs: ["I modeled a custom enclosure in CAD to hold a camera during a high-altitude balloon flight that reached 90,000 feet."]
         },
         {
-          title: "Camera and electronics integration",
-          paragraphs: ["Integrated mounting for three different GoPro cameras. Vertical tubes run the length of the body to ensure easy attachment to the balloon."]
+          title: "Camera integration",
+          paragraphs: ["I designed mounts for three different GoPro cameras. Vertical tubes ran the length of the body so the enclosure could attach easily to the balloon."]
+        },
         {
           title: "Fabrication",
-          paragraphs: ["3D-printed the enclosure as a custom part fitted to the camera setup."]
+          paragraphs: ["I 3D-printed the enclosure as a custom part fitted to the camera setup."]
         }
       ]
     },
@@ -250,21 +257,20 @@ const siteContent = {
       title: "GPS Compass and Speedometer",
       category: "Electronics",
       image: "images/gps04.jpg",
-      summary: "An embedded navigation device that shows speed and heading on a small display.",
-      overview: "An embedded navigation device built using a Raspberry Pi Pico, GPS module, display, and orientation sensors. The system displays speed and directional information.",
+      summary: "I built an embedded navigation device that displays speed and heading on a small screen.",
+      overview: "The device combined a Raspberry Pi Pico, a GPS module, a display, and an orientation sensor. It calculated and displayed speed and directional information.",
       tech: ["Raspberry Pi Pico", "GPS module", "Orientation sensor", "Display", "MicroPython"],
       github: "",
       gallery: ["images/gps02.jpg", "images/gps03.jpg"],
       sections: [
         {
           title: "Embedded hardware",
-          paragraphs: ["Built an embedded navigation device using a Raspberry Pi Pico, GPS module, display, and 9-axis imu."]
+          paragraphs: ["I integrated a Raspberry Pi Pico, a GPS module, a display, and a 9-axis IMU into a single embedded device."]
         },
         {
           title: "Firmware and display",
-          paragraphs: ["Programmed the device in MicroPython to read GPS and orientation data and show speed and heading on the display."]
+          paragraphs: ["I wrote MicroPython firmware that reads GPS and orientation data and shows speed and heading on the display."]
         }
-       
       ]
     },
     {
@@ -272,23 +278,23 @@ const siteContent = {
       title: "Raspberry Pi Pico Gaming Device",
       category: "Electronics",
       image: "images/PICO01.jpg",
-      summary: "A compact handheld game console built around a Pico, a display, and a compact breakout board.",
-      overview: "A custom handheld or compact gaming device built around a Raspberry Pi Pico, display, buttons, and a compact breakout board.",
+      summary: "I built a compact handheld game console around a Raspberry Pi Pico, a display, and a breakout board.",
+      overview: "The device combined a Raspberry Pi Pico, a display, buttons, and a breakout board inside a custom 3D-printed handheld enclosure.",
       tech: ["Raspberry Pi Pico", "Breakout board", "Display", "Buttons", "3D printing"],
       github: "https://github.com/Spiros-Sim/Handheld-Pico-Gaming",
       gallery: ["images/PICO02.jpg"],
       sections: [
         {
-          title: "Hardware and breakout board",
-          paragraphs: ["Designed the hardware around a Raspberry Pi Pico, integrating a display, button inputs, and a compact breakout board."]
+          title: "Hardware integration",
+          paragraphs: ["I designed the hardware around a Raspberry Pi Pico, integrating a display, button inputs, and a compact breakout board."]
         },
         {
           title: "Game software",
-          paragraphs: ["Developed the game software to run on the Pico and respond to button inputs on the display. Three working games are currently available on my github."]
+          paragraphs: ["I developed game software that runs on the Pico and responds to button input on the display. Three working games are available on my GitHub."]
         },
         {
           title: "Enclosure",
-          paragraphs: ["I designed and 3D-printed the handheld enclosure to hold the electronics and controls. The three piece design allows for the enclosure to be customized and easy to fix."]
+          paragraphs: ["I designed and 3D-printed a three-piece handheld enclosure to hold the electronics and controls. The modular design made the enclosure easy to customize and repair."]
         }
       ]
     },
@@ -297,23 +303,23 @@ const siteContent = {
       title: "CTA Transit Display",
       category: "Software",
       image: "images/CTA01.jpg",
-      summary: "A touchscreen kiosk that shows live public transit arrivals on a Raspberry Pi.",
-      overview: "A Raspberry Pi-based real-time transit information display that combines a touchscreen interface with live public transportation data and a custom enclosure.",
+      summary: "I built a touchscreen kiosk on a Raspberry Pi that displays live public transit arrivals.",
+      overview: "The kiosk combined a Raspberry Pi, a touchscreen display, live public transit data, and a custom enclosure and interface.",
       tech: ["Raspberry Pi", "Touchscreen", "Real-time transit data", "Kiosk mode", "Python"],
       github: "https://github.com/Spiros-Sim/Raspberry-Pi-Real-Time-Transit-Display",
       gallery: ["images/CTA01.jpg", "images/CTA02.jpg"],
       sections: [
         {
           title: "Kiosk hardware",
-          paragraphs: ["A touchscreen kiosk on a Raspberry Pi that runs to show live public transit arrivals. It requires a raspbery pi 3 or higher and a display, in this case a 7-inch model was used."]
+          paragraphs: ["The kiosk ran on a Raspberry Pi 3 or later with a 7-inch touchscreen display."]
         },
         {
           title: "Real-time data and software",
-          paragraphs: ["Developed the Python application that pulls real-time transit data and presents it through the display."]
+          paragraphs: ["I wrote a Python application that retrieves real-time transit data and presents it on the display."]
         },
         {
           title: "Enclosure and user interface",
-          paragraphs: ["Designed a custom enclosure and a touchscreen user interface for the kiosk."]
+          paragraphs: ["I designed a custom enclosure and a touchscreen user interface for the kiosk."]
         }
       ]
     }
@@ -527,7 +533,7 @@ function contactView() {
     <div class="wrap">
       <h1 class="ptitle">Contact</h1>
       <p class="lead">For research collaboration, engineering roles, or questions about my projects, reach out by email or on the platforms below.</p>
-      <div class="cols mt" style="margin-top:28px">
+      <div class="cols" style="margin-top:28px">
         <a class="card" href="mailto:${safeURL(c.email)}"><h3>Email</h3><p>${esc(c.email)}</p></a>
         ${linkCard(c.githubURL, "GitHub", "Code and hardware projects.")}
         ${linkCard(c.linkedinURL, "LinkedIn", "Professional profile.")}
@@ -552,7 +558,7 @@ function render() {
     ? siteContent.projects.find(p => p.id === key.slice("project-".length))
     : null;
 
-  let page = "home", html, title = "";
+  let page, html, title = "";
 
   if (project) {
     page = "projects"; html = projectView(project); title = project.title;
