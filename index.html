@@ -208,15 +208,15 @@ const siteContent = {
       sections: [
         {
           title: "System design",
-          paragraphs: ["Designed an automated rotating platform for a multi-angle Dynamic Light Scattering setup. A stepper motor, motor driver, and Raspberry Pi Pico position an optical detector at different scattering angles."]
+          paragraphs: ["A stepper motor is controlled by a Raspberry Pi to position an optical detector at different scattering angles. As the stepper motor rotates it spins a GT2 gear mounted directly to a large area roating optical breadboard. Once the detector is fixed to the optical breadboard, the raspberry pi dictates the detectors location."]
         },
         {
           title: "Motion control and touchscreen operation",
-          paragraphs: ["Wrote the Raspberry Pi Pico control software in MicroPython to drive the stepper motor. The system was later updated to run standalone on a touchscreen."]
+          paragraphs: ["The first iteration had a Raspberry Pi Pico controler running software in MicroPython to drive the stepper motor. The system was later updated to run standalone with a pi on a touchscreen."]
         },
         {
           title: "Mechanical design and research use",
-          paragraphs: ["Designed custom 3D-printed components to mount and rotate the detector, then applied the system to multi-angle optical measurements."]
+          paragraphs: ["Designed custom 3D-printed components to mount and rotate the detector, then applied the system to multi-angle optical measurements. A procedure was created for alightment of the sample, the optical breadboard, and the laser source."]
         }
       ]
     },
@@ -238,8 +238,7 @@ const siteContent = {
         },
         {
           title: "Camera and electronics integration",
-          paragraphs: ["Integrated camera hardware and electronics into the enclosure."]
-        },
+          paragraphs: ["Integrated mounting for three different GoPro cameras. Vertical tubes run the length of the body to ensure easy attachment to the balloon."]
         {
           title: "Fabrication",
           paragraphs: ["3D-printed the enclosure as a custom part fitted to the camera setup."]
@@ -259,16 +258,13 @@ const siteContent = {
       sections: [
         {
           title: "Embedded hardware",
-          paragraphs: ["Built an embedded navigation device using a Raspberry Pi Pico, GPS module, display, and orientation sensor."]
+          paragraphs: ["Built an embedded navigation device using a Raspberry Pi Pico, GPS module, display, and 9-axis imu."]
         },
         {
           title: "Firmware and display",
           paragraphs: ["Programmed the device in MicroPython to read GPS and orientation data and show speed and heading on the display."]
-        },
-        {
-          title: "Sensor and device integration",
-          paragraphs: ["Combined GPS positioning, orientation sensing, and display output into one working device."]
         }
+       
       ]
     },
     {
@@ -288,11 +284,11 @@ const siteContent = {
         },
         {
           title: "Game software",
-          paragraphs: ["Developed the game software to run on the Pico and respond to button inputs on the display."]
+          paragraphs: ["Developed the game software to run on the Pico and respond to button inputs on the display. Three working games are currently available on my github."]
         },
         {
           title: "Enclosure",
-          paragraphs: ["Designed and 3D-printed the handheld enclosure to hold the electronics and controls."]
+          paragraphs: ["I designed and 3D-printed the handheld enclosure to hold the electronics and controls. The three piece design allows for the enclosure to be customized and easy to fix."]
         }
       ]
     },
@@ -309,7 +305,7 @@ const siteContent = {
       sections: [
         {
           title: "Kiosk hardware",
-          paragraphs: ["Built a touchscreen kiosk on a Raspberry Pi that runs in kiosk mode to show live public transit arrivals."]
+          paragraphs: ["A touchscreen kiosk on a Raspberry Pi that runs to show live public transit arrivals. It requires a raspbery pi 3 or higher and a display, in this case a 7-inch model was used."]
         },
         {
           title: "Real-time data and software",
